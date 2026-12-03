@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}{{site.name}} – NETVERSE{% endblock %}{% block content %}
 <article class="published">
-{% if site.hero_image %}<div class="site-hero-image" style="background-image:url('{{site.hero_image}}')"></div>{% endif %}
+{% if site.hero_image %}<img class="site-hero-image" src="{{site.hero_image}}" alt="{{site.name}} Header">{% endif %}
 <div class="sitebar"><div><div class="eyebrow">NETVERSE WEBSITE · {{site.slug}}.netverse</div><h1>{{site.name}}</h1><p class="lead">{{site.description}}</p></div>{% if user and user.id==site.owner_id %}<a class="button small" href="/site/{{site.slug}}/edit">✎ Bearbeiten</a>{% endif %}</div>
 <div class="sitecontent rich-content">{{site.content|safe}}</div><p class="muted">Erstellt von {{site.username}}</p><a href="/" class="button ghost small">← Zurück ins NETVERSE</a></article>{% endblock %}
