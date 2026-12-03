@@ -55,6 +55,9 @@ cd NETVERSE
 - Plattformkonto mit sicher gehashten Passwörtern; das erste Konto wird Administrator.
 - Gemeinsame NETCOIN-Währung (NC) und Transaktionsjournal.
 - Domainregistrierung mit Gebühren und eindeutigen lokalen NETVERSE-Adressen.
+- Websites mit visuellem Rich-Text-Editor, Headerbild, Bildern, Überschriften, Links und Listen erstellen und bearbeiten.
+- NETVERSE Search mit indizierter Volltextsuche über öffentliche Websites.
+- Job-Center mit einmalig einlösbaren Aufträgen und NC-Belohnungen.
 - Websites anlegen, veröffentlichen und über den internen Browser aufrufen.
 - SQLite-Datenbank und Nutzerdaten lokal im Ordner `netverse/data/`.
 - Keine externen APIs, CDNs oder Cloud-Dienste zur Laufzeit erforderlich.
@@ -79,7 +82,7 @@ NETVERSE/
 - NETVERSE ist für ein vertrauenswürdiges privates LAN gedacht. Der Server bindet standardmäßig an alle Netzwerkschnittstellen, veröffentlicht ihn aber nicht automatisch im Internet.
 - Für den ersten Start einen starken Benutzernamen und ein starkes Passwort wählen. Das erste Konto erhält Adminrechte.
 - Datenbank und Nutzerdaten bleiben lokal. Vor Updates den Ordner `netverse/data/` sichern.
-- Benutzer-Websites verwenden in dieser Basisversion sichere Textinhalte. Beliebiger Website-Code wird nicht auf dem Server ausgeführt.
+- Benutzer-Websites erlauben formatierte Inhalte und Bilder. Eingebettetes HTML wird serverseitig bereinigt; beliebiger JavaScript-Code wird nicht ausgeführt.
 - NETVERSE nutzt vorerst eine gemeinsame Plattformidentität. Getrennte Konten pro Website, der vollständige Drag-and-drop-Editor, Marktplatz, Chat, NPC-Simulation und weitere Dienste sind als nächste Ausbaustufen vorgesehen.
 - NETCOIN ist ausschließlich virtuelles Spielgeld ohne realen Geldwert.
 
