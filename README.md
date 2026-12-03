@@ -2,27 +2,53 @@
 
 **Ein Internet im Internet.** NETVERSE ist eine selbst gehostete LAN/WLAN-Webwelt: Ein Computer startet den Server, alle anderen Geräte öffnen NETVERSE im Browser.
 
-## Start
+## Komplettinstallation
 
-Voraussetzung: Python 3.10 oder neuer.
+Voraussetzung: **Python 3.10 oder neuer** und **Git**.
 
-**macOS / Linux**
+### macOS
+
+Diesen kompletten Block im Terminal ausführen:
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python start.py
+git clone https://github.com/cooglie/NETVERSE.git && cd NETVERSE && python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements.txt && .venv/bin/python start.py
 ```
 
-**Windows (PowerShell)**
+### Windows (PowerShell)
+
+Diesen kompletten Block in PowerShell ausführen:
+
 ```powershell
-py -3 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python start.py
+git clone https://github.com/cooglie/NETVERSE.git; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Set-Location NETVERSE; py -3 -m venv .venv; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; .\.venv\Scripts\python.exe -m pip install --upgrade pip; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; .\.venv\Scripts\python.exe -m pip install -r requirements.txt; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; .\.venv\Scripts\python.exe start.py
 ```
 
-Danach zeigt das Terminal die lokale Adresse und die WLAN-Adresse an. Auf anderen Geräten im selben Netzwerk die WLAN-Adresse öffnen. Standard-Port: **7001**.
+Die Befehle laden das Projekt herunter, erstellen eine isolierte Python-Umgebung, installieren alle benötigten Pakete und starten NETVERSE. Eine manuelle Aktivierung der virtuellen Umgebung ist nicht nötig.
+
+## NETVERSE öffnen
+
+Nach dem Start zeigt das Terminal zwei Adressen an:
+
+- **Auf dem Server:** `http://127.0.0.1:7001`
+- **Auf anderen Geräten im selben WLAN/LAN:** die im Terminal angezeigte WLAN-Adresse, zum Beispiel `http://192.168.1.25:7001`
+
+Die Beispiel-IP ist nur ein Beispiel. Verwende die tatsächlich angezeigte Adresse deines Servers. Falls Windows oder macOS beim ersten Start nach Netzwerkzugriff fragt, erlaube den Zugriff für private Netzwerke. NETVERSE wird dadurch nicht automatisch aus dem Internet erreichbar.
+
+Beenden: Im Terminal `STRG+C` drücken (macOS: `Ctrl+C`).
+
+## Später erneut starten
+
+Nach der Installation musst du NETVERSE nicht erneut herunterladen oder installieren.
+
+**macOS:**
+```bash
+cd NETVERSE && .venv/bin/python start.py
+```
+
+**Windows (PowerShell):**
+```powershell
+cd NETVERSE
+.\.venv\Scripts\python.exe start.py
+```
 
 ## Was diese erste Basisversion enthält
 
@@ -51,9 +77,9 @@ NETVERSE/
 ## Wichtige Hinweise
 
 - NETVERSE ist für ein vertrauenswürdiges privates LAN gedacht. Der Server bindet standardmäßig an alle Netzwerkschnittstellen, veröffentlicht ihn aber nicht automatisch im Internet.
-- Für den ersten Start einen starken Account-Namen und ein starkes Passwort wählen. Das erste Konto erhält Adminrechte.
-- Datenbank und Uploads bleiben lokal. Vor Updates den Ordner `netverse/data/` sichern.
-- Benutzer-Websites verwenden in dieser Basisversion sichere Text-/HTML-Vorlagen. Beliebiger Website-Code wird nicht auf dem Server ausgeführt.
+- Für den ersten Start einen starken Benutzernamen und ein starkes Passwort wählen. Das erste Konto erhält Adminrechte.
+- Datenbank und Nutzerdaten bleiben lokal. Vor Updates den Ordner `netverse/data/` sichern.
+- Benutzer-Websites verwenden in dieser Basisversion sichere Textinhalte. Beliebiger Website-Code wird nicht auf dem Server ausgeführt.
 - NETVERSE nutzt vorerst eine gemeinsame Plattformidentität. Getrennte Konten pro Website, der vollständige Drag-and-drop-Editor, Marktplatz, Chat, NPC-Simulation und weitere Dienste sind als nächste Ausbaustufen vorgesehen.
 - NETCOIN ist ausschließlich virtuelles Spielgeld ohne realen Geldwert.
 
