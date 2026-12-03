@@ -1,1 +1,24 @@
-{% extends "base.html" %}{% block title %}Website erstellen{% endblock %}{% block content %}<section class="formwrap wide"><div class="eyebrow">NETVERSE STUDIO</div><h1>Deine Website. Deine Regeln.</h1><p class="muted">Die Veröffentlichung kostet einmalig 100 NC.</p><form method="post"><label>Name der Website<input name="name" maxlength="60" required placeholder="Meine fantastische Seite"></label><label>Adresse<input name="slug" maxlength="30" pattern="[a-z0-9-]+" required placeholder="meine-seite"><small>Wird zu netverse/meine-seite</small></label><label>Beschreibung<input name="description" maxlength="240" placeholder="Worum geht es?"></label><label>Inhalt<textarea name="content" rows="9" maxlength="12000" placeholder="Schreibe hier den Inhalt deiner Website …"></textarea></label><button class="button">Website veröffentlichen · 100 NC</button></form></section>{% endblock %}
+{% extends "base.html" %}{% block title %}{% if editing %}Website bearbeiten{% else %}Website erstellen{% endif %}{% endblock %}{% block content %}
+<section class="formwrap wide studio"><div class="eyebrow">NETVERSE STUDIO</div><h1>{% if editing %}Deine Website bearbeiten{% else %}Deine Website. Dein Design.{% endif %}</h1><p class="muted">{% if editing %}Änderungen werden sofort veröffentlicht.{% else %}Die Veröffentlichung kostet einmalig 100 NC. Gestalte deine Seite mit Bildern, Überschriften und Textformatierung.{% endif %}</p>
+<form method="post" id="siteForm">
+<label>Name der Website<input name="name" maxlength="60" required value="{{site.name if site else ''}}" placeholder="Meine fantastische Seite"></label>
+<label>Adresse<input name="slug" maxlength="30" pattern="[a-z0-9-]+" required value="{{site.slug if site else ''}}" placeholder="meine-seite"><small>netverse/meine-seite</small></label>
+<label>Beschreibung<input name="description" maxlength="240" value="{{site.description if site else ''}}" placeholder="Worum geht es?"></label>
+<label>Header-Bild (Bild-URL)<input name="hero_image" type="url" value="{{site.hero_image if site and site.hero_image else ''}}" placeholder="https://example.com/header.jpg"><small>Direkter Link zu einem Bild (JPG, PNG oder WebP). Optional.</small></label>
+<div class="editorlabel"><label>Website-Inhalt</label><span>Visueller Editor</span></div>
+<div class="toolbar">
+<button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-cmd="underline"><u>U</u></button>
+<button type="button" data-block="h1">H1</button><button type="button" data-block="h2">H2</button><button type="button" data-block="p">Text</button><button type="button" data-cmd="insertUnorderedList">• Liste</button><button type="button" id="addLink">Link</button><button type="button" id="addImage">Bild</button><button type="button" data-cmd="justifyCenter">Zentrieren</button>
+</div>
+<div id="editor" class="rich-editor" contenteditable="true" spellcheck="true">{% if site and site.content %}{{site.content|safe}}{% else %}<h2>Willkommen auf meiner Website!</h2><p>Schreibe hier deinen ersten Text. Markiere Text, um ihn zu formatieren.</p>{% endif %}</div>
+<textarea name="content" id="contentField" hidden></textarea>
+<button class="button publishbtn">{% if editing %}Änderungen speichern{% else %}Website veröffentlichen · 100 NC{% endif %}</button>
+</form></section>
+<script>
+const editor=document.getElementById('editor');
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>{editor.focus();document.execCommand(b.dataset.cmd,false,null)}));
+document.querySelectorAll('[data-block]').forEach(b=>b.addEventListener('click',()=>{editor.focus();document.execCommand('formatBlock',false,b.dataset.block)}));
+document.getElementById('addLink').addEventListener('click',()=>{const u=prompt('Link-Adresse (https://...)');if(u){editor.focus();document.execCommand('createLink',false,u)}});
+document.getElementById('addImage').addEventListener('click',()=>{const u=prompt('Direkte Bild-Adresse (https://...)');if(u){editor.focus();document.execCommand('insertHTML',false,'<img src="'+u.replace(/["<>]/g,'')+'" alt="Website-Bild">')}});
+document.getElementById('siteForm').addEventListener('submit',()=>{document.getElementById('contentField').value=editor.innerHTML});
+</script>{% endblock %}
