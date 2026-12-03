@@ -16,8 +16,7 @@ ALLOWED_ATTRIBUTES = {
     **bleach.sanitizer.ALLOWED_ATTRIBUTES,
     "a": ["href", "title", "target", "rel"],
     "img": ["src", "alt", "title", "width"],
-    "p": ["style"], "h1": ["style"], "h2": ["style"], "h3": ["style"],
-    "div": ["style"], "span": ["style"]
+    "p": [], "h1": [], "h2": [], "h3": [], "div": [], "span": []
 }
 ALLOWED_PROTOCOLS = {"http", "https", "mailto"}
 
@@ -201,6 +200,7 @@ def register_routes(app):
     def work():
         db=connect()
         claims={r["task_key"] for r in db.execute("SELECT task_key FROM work_claims WHERE user_id=?",(current_user()["id"],))}
+        sites_ready=bool(db.execute("SELECT 1 FROM sites WHERE owner_id=?",(current_user()["id"],)).fetchone())
         db.close()
         tasks=[
           {"key":"profile","title":"Dein NETVERSE-Profil","desc":"Richte dein Konto ein und werde Teil des Netzwerks.","reward":75},
@@ -208,7 +208,7 @@ def register_routes(app):
           {"key":"domain","title":"Eigene Internetadresse","desc":"Registriere deine erste .netverse-Domain.","reward":100},
           {"key":"explorer","title":"Digitaler Entdecker","desc":"Finde über die Suche eine Website und stöbere im Netz.","reward":50},
         ]
-        return render_template("work.html",tasks=tasks,claims=claims)
+        return render_template("work.html",tasks=tasks,claims=claims,sites_ready=sites_ready)
 
     @app.post("/work/claim/<task_key>")
     @login_required
