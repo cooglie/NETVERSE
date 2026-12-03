@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}NETVERSE{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
-<body><header class="top"><a class="brand" href="/">NET<span>VERSE</span></a><nav><a href="/">Entdecken</a>{% if user %}<a href="/dashboard">Mein NETVERSE</a><a href="/logout">Abmelden</a>{% else %}<a href="/login">Anmelden</a><a class="navbutton" href="/register">Beitreten</a>{% endif %}</nav></header>
+<body><header class="top"><a class="brand" href="/">NET<span>VERSE</span></a><nav><a href="/">Entdecken</a><a href="/search">Suche</a>{% if user %}<a href="/work">Job-Center</a><a href="/dashboard">Mein NETVERSE</a><a href="/logout">Abmelden</a>{% else %}<a href="/login">Anmelden</a><a class="navbutton" href="/register">Beitreten</a>{% endif %}</nav></header>
 <main>{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="notice {{category}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
 <footer>NETVERSE <span>·</span> Ein Internet im Internet <span>·</span> Lokal gehostet</footer></body></html>
