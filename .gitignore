@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+netverse/data/*
+!netverse/data/.gitkeep
+.DS_Store
+Thumbs.db
