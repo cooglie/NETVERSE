@@ -50,6 +50,32 @@ cd NETVERSE
 .\.venv\Scripts\python.exe start.py
 ```
 
+## Bestehende NETVERSE-Installation aktualisieren
+
+Mit diesen Befehlen aktualisierst du eine bereits installierte Instanz auf die neueste GitHub-Version. **Beende zuerst den laufenden Server** mit `STRG+C`. Führe die Befehle im NETVERSE-Projektordner aus. Deine lokale Datenbank und deine Konten bleiben dabei erhalten. Vor größeren Updates empfiehlt sich trotzdem eine Sicherung von `netverse/data/`.
+
+**macOS:**
+```bash
+cd "/PFAD/ZU/NETVERSE"
+git pull
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python start.py
+```
+
+Ersetze den Beispielpfad durch deinen tatsächlichen Installationsordner. Wenn du bereits im NETVERSE-Ordner bist, kannst du die erste Zeile weglassen.
+
+**Windows (PowerShell):**
+```powershell
+cd "C:\PFAD\ZU\NETVERSE"
+git pull
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe start.py
+```
+
+Ersetze den Beispielpfad durch deinen tatsächlichen Installationsordner. Wenn du bereits im NETVERSE-Ordner bist, kannst du die erste Zeile weglassen.
+
+**Wichtig:** Falls du lokale Änderungen an Projektdateien vorgenommen hast, kann `git pull` wegen Konflikten abbrechen. Sichere solche Änderungen zuerst. Lösche niemals den Ordner `netverse/data/`, wenn du deine Konten und Spielstände behalten möchtest.
+
 ## Was diese erste Basisversion enthält
 
 - Plattformkonto mit sicher gehashten Passwörtern; das erste Konto wird Administrator.
